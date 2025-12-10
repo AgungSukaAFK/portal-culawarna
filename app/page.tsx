@@ -1,65 +1,234 @@
+// Updated UI with inline styles (no globals.css)
 import Image from "next/image";
+import Link from "next/link";
+import { Download, Globe, Smartphone, CheckCircle, Star } from "lucide-react";
 
 export default function Home() {
+  const ANDROID_LINK = "https://bit.ly/LinkDownloadApkCulawarna"; 
+  const WEB_LINK = "https://culawarna.vercel.app";
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <main
+      style={{
+        minHeight: "100vh",
+        position: "relative",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        overflow: "hidden",
+        fontFamily: "sans-serif",
+      }}
+    >
+      {/* Background */}
+      <div style={{ position: "fixed", inset: 0, zIndex: -1 }}>
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/images/bg.png"
+          alt="Background Pantai"
+          fill
+          sizes="100vw"
+          unoptimized
+          style={{ objectFit: "cover" }}
+          quality={100}
           priority
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <div
+          style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.25)" }}
+        />
+      </div>
+
+      {/* Container */}
+      <div
+        style={{
+          width: "100%",
+          maxWidth: "1280px",
+          padding: "60px 20px",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          zIndex: 10,
+        }}
+      >
+        {/* Header */}
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "30px",
+            alignItems: "center",
+          }}
+        >
+          <div
+            style={{
+              width: "200px",
+              height: "200px",
+              position: "relative",
+              animation: "float 3s ease-in-out infinite",
+            }}
           >
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/images/mascot.png"
+              alt="Si Cula"
+              fill
+              style={{ objectFit: "contain", filter: "drop-shadow(0 10px 20px rgba(0,0,0,0.4))" }}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+
+          <div style={{ textAlign: "center" }}>
+            <div style={{ width: "280px", height: "100px", position: "relative", margin: "0 auto" }}>
+              <Image
+                src="/images/title.png"
+                alt="Culawarna Logo"
+                fill
+                style={{ objectFit: "contain" }}
+              />
+            </div>
+            <div
+              style={{
+                background: "rgba(255,255,255,0.9)",
+                padding: "10px 20px",
+                borderRadius: "16px",
+                border: "2px solid #ff9d3c",
+                marginTop: "10px",
+              }}
+            >
+              <p style={{ fontWeight: 700, color: "#4A2A00", fontSize: "18px" }}>
+                Jelajahi Sosiologi & Budaya Banten! 🦏
+              </p>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+
+        {/* Cards */}
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr",
+            gap: "25px",
+            width: "100%",
+            marginTop: "50px",
+          }}
+        >
+          {/* Android */}
+          <div
+            style={{
+              background: "rgba(255,255,255,0.85)",
+              padding: "30px",
+              borderRadius: "20px",
+              textAlign: "center",
+              backdropFilter: "blur(6px)",
+              boxShadow: "0 8px 20px rgba(0,0,0,0.2)",
+            }}
+          >
+            <div style={{ background: "#d9f7da", padding: "15px", borderRadius: "14px", display: "inline-block" }}>
+              <Smartphone size={42} color="#22a046" />
+            </div>
+
+            <h2 style={{ fontSize: "30px", color: "#4A2A00", fontWeight: 800, marginTop: "10px" }}>
+              Android App
+            </h2>
+
+            <ul style={{ marginTop: "20px", textAlign: "left", listStyle: "none", paddingLeft: "20px" }}>
+              <li style={{ marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <CheckCircle size={18} color="#22a046" /> Performa Lebih Lancar
+              </li>
+              <li style={{ marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <CheckCircle size={18} color="#22a046" /> Full Screen (Immersive)
+              </li>
+              <li style={{ marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <CheckCircle size={18} color="#22a046" /> Musik & SFX Stabil
+              </li>
+            </ul>
+
+            <Link
+              href={ANDROID_LINK}
+              target="_blank"
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: "10px",
+                background: "linear-gradient(to bottom, #22c55e, #15803d)",
+                color: "white",
+                padding: "15px 0",
+                borderRadius: "14px",
+                fontSize: "18px",
+                fontWeight: "bold",
+                marginTop: "20px",
+                textDecoration: "none",
+              }}
+            >
+              <Download size={24} /> Download APK
+            </Link>
+          </div>
+
+          {/* Web */}
+          <div
+            style={{
+              background: "rgba(255,255,255,0.85)",
+              padding: "30px",
+              borderRadius: "20px",
+              textAlign: "center",
+              backdropFilter: "blur(6px)",
+              boxShadow: "0 8px 20px rgba(0,0,0,0.2)",
+            }}
+          >
+            <div style={{ background: "#d7e6ff", padding: "15px", borderRadius: "14px", display: "inline-block" }}>
+              <Globe size={42} color="#2563eb" />
+            </div>
+
+            <h2 style={{ fontSize: "30px", color: "#4A2A00", fontWeight: 800, marginTop: "10px" }}>
+              Web Browser
+            </h2>
+
+            <ul style={{ marginTop: "20px", textAlign: "left", listStyle: "none", paddingLeft: "20px" }}>
+              <li style={{ marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <CheckCircle size={18} color="#2563eb" /> Tanpa Install
+              </li>
+              <li style={{ marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <CheckCircle size={18} color="#2563eb" /> Akses di Mana Saja
+              </li>
+              <li style={{ marginBottom: "8px", display: "flex", alignItems: "center", gap: "6px" }}>
+                <CheckCircle size={18} color="#2563eb" /> Hemat Penyimpanan
+              </li>
+            </ul>
+
+            <Link
+              href={WEB_LINK}
+              target="_blank"
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                gap: "10px",
+                background: "linear-gradient(to bottom, #3b82f6, #1e40af)",
+                color: "white",
+                padding: "15px 0",
+                borderRadius: "14px",
+                fontSize: "18px",
+                fontWeight: "bold",
+                marginTop: "20px",
+                textDecoration: "none",
+              }}
+            >
+              <Globe size={24} /> Main Sekarang
+            </Link>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <footer style={{ marginTop: "60px", color: "white", textAlign: "center", fontSize: "14px" }}>
+          © {new Date().getFullYear()} Tim Pengembang Culawarna
+        </footer>
+      </div>
+
+      {/* Animation */}
+      <style>{`
+        @keyframes float {
+          0% { transform: translateY(0px); }
+          50% { transform: translateY(-12px); }
+          100% { transform: translateY(0px); }
+        }
+      `}</style>
+    </main>
   );
 }
