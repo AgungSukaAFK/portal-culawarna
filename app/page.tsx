@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Download, Globe, Smartphone, CheckCircle, Star } from "lucide-react";
 
 export default function Home() {
-  const ANDROID_LINK = "https://bit.ly/LinkDownloadApkCulawarna"; 
+  const ANDROID_LINK = "https://drive.google.com/file/d/12041CqvbHdiHShaBGdvryu3h7hghBUAB/view?usp=sharing"; 
   const WEB_LINK = "https://culawarna.vercel.app";
 
   return (
